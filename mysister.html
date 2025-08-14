@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Beautiful Sister</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Georgia', serif;
+        background: #ffe6f2;
+        color: #800040;
+        overflow-x: hidden;
+    }
+
+    h1 {
+        text-align: center;
+        margin: 50px 0;
+        font-size: 3em;
+        position: relative;
+        z-index: 1;
+    }
+
+    .letter {
+        max-width: 800px;
+        margin: 20px auto 60px auto;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.85);
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        position: relative;
+        z-index: 1;
+    }
+
+    .letter p {
+        font-size: 1.3em;
+        line-height: 1.6em;
+        margin-bottom: 15px;
+    }
+
+    /* Floating hearts (original effect) */
+    .heart {
+        position: fixed;
+        font-size: 40px;
+        z-index: 0; /* behind text */
+        pointer-events: none;
+    }
+
+    /* Subtle sparkles */
+    .sparkle {
+        position: fixed;
+        width: 8px;
+        height: 8px;
+        background: white;
+        border-radius: 50%;
+        box-shadow: 0 0 12px white, 0 0 25px pink;
+        opacity: 0.6;
+        z-index: 0; /* behind everything */
+        pointer-events: none;
+        animation: sparkleAnim 2s linear infinite;
+    }
+
+    @keyframes sparkleAnim {
+        0%,100% {transform: scale(0.8); opacity: 0.5;}
+        50% {transform: scale(1.3); opacity: 1;}
+    }
+</style>
+</head>
+<body>
+
+<h1>I Love You My Beautiful Sister ❤️</h1>
+
+<div class="letter">
+<p>Dear Diana,</p>
+<p>From the day I was born, you have been my guide, my friend, and my biggest supporter.</p>
+<p>You’ve loved me, cared for me, and protected me in ways I can never thank you enough for.</p>
+<p>At 20, you are not just my big sister — you are my role model, my hero, and my forever friend.</p>
+<p>Every smile you give me makes my day brighter. Every hug makes the world feel safe.</p>
+<p>I want you to know that I will always love you as much as you have loved me — forever and always.</p>
+<p>Thank you for being the most amazing sister anyone could ask for.</p>
+<p>With all my love, <br>Your little sibling 💖</p>
+</div>
+
+<script>
+    // Original floating hearts
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = Math.random() * 100 + "vh";
+        heart.style.fontSize = (Math.random() * 20 + 30) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 300);
+
+    // Subtle sparkles
+    function createSparkle() {
+        const sparkle = document.createElement("div");
+        sparkle.className = "sparkle";
+        sparkle.style.left = Math.random() * 100 + "vw";
+        sparkle.style.top = Math.random() * 100 + "vh";
+        sparkle.style.animationDuration = (Math.random() * 2 + 1) + "s";
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 2000);
+    }
+    setInterval(createSparkle, 150);
+</script>
+
+</body>
+</html>
